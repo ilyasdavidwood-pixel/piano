@@ -67,3 +67,17 @@ if (form && status) {
 // Keep the copyright year current.
 const year = document.querySelector('#year');
 if (year) year.textContent = new Date().getFullYear();
+
+// A continuous, two-row client banner with a manual pause control.
+const tickerStrip = document.querySelector('.trusted-strip');
+const tickerToggle = document.querySelector('.ticker-toggle');
+if (tickerStrip && tickerToggle) {
+  tickerStrip.classList.add('ticker-active');
+  tickerToggle.hidden = false;
+  tickerToggle.addEventListener('click', () => {
+    const paused = tickerStrip.classList.toggle('ticker-paused');
+    tickerToggle.setAttribute('aria-pressed', String(paused));
+    tickerToggle.setAttribute('aria-label', paused ? 'Resume client banner' : 'Pause client banner');
+    tickerToggle.textContent = paused ? 'Resume' : 'Pause';
+  });
+}
