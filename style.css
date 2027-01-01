@@ -507,3 +507,197 @@ html { scroll-padding-top: 137px; }
   .site-header .brand-name { display: block; }
   .site-header .brand-mark { width: 29px; height: 31px; }
 }
+
+/* Case study albums — a quiet editorial grid, with the complete stories
+   and 57 original photographs available on demand. */
+.showcase-grid { align-items: start; gap: 28px; }
+.showcase-card { padding: 0; overflow: hidden; min-height: 0; }
+.case-cover { aspect-ratio: 4 / 3; background: var(--tint); overflow: hidden; }
+.showcase-card .case-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 55%;
+  margin: 0;
+}
+.showcase-card .steinway-cover img { object-position: 50% 48%; }
+.showcase-content { padding: 26px; display: flex; flex-direction: column; }
+.showcase-content .case-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; }
+.showcase-content h2 { font-size: clamp(27px, 2.6vw, 34px); line-height: 1.13; margin: 0 0 15px; min-height: 2.26em; }
+.case-introduction { color: var(--muted); margin: 0 0 17px; min-height: 5.1em; }
+.case-progress { color: var(--accent); font-size: 13px; font-weight: 600; margin: 0 0 19px; }
+.album-button { align-self: flex-start; gap: 12px; margin-bottom: 19px; }
+.album-button span { border-left: 1px solid #ffffff48; padding-left: 12px; font-size: 12px; font-weight: 400; color: #f2f4ec; }
+.showcase-content .case-details { margin-top: 0; padding-top: 16px; }
+.showcase-content .case-details-content { line-height: 1.75; }
+
+/* One accessible modal per page, with two independent, keyboard- and
+   touch-navigable albums. Only the current full-size photo is loaded. */
+body.gallery-open { overflow: hidden; }
+.case-gallery {
+  width: min(980px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid #ffffff21;
+  border-radius: 3px;
+  color: #fff;
+  background: #172b23;
+  overflow: hidden;
+}
+.case-gallery:not([open]) { display: none; }
+.case-gallery::backdrop { background: rgba(14, 24, 18, .82); }
+.gallery-panel { display: flex; flex-direction: column; height: min(790px, calc(100vh - 32px)); height: min(790px, calc(100dvh - 32px)); }
+.gallery-header { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 19px 24px; border-bottom: 1px solid #ffffff1f; flex-shrink: 0; }
+.gallery-kicker { margin: 0 0 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--gold); font-weight: 600; }
+.gallery-header h2 { color: #fffdf4; font-size: 28px; margin: 0; line-height: 1.15; letter-spacing: -.022em; }
+.gallery-close, .gallery-controls button {
+  border: 1px solid #ffffff45;
+  background: transparent;
+  color: white;
+  border-radius: 2px;
+  min-height: 43px;
+  padding: 10px 15px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.gallery-close { white-space: nowrap; flex-shrink: 0; }
+.gallery-close span { font-size: 21px; line-height: .9; margin-left: 7px; vertical-align: -1px; }
+.gallery-close:hover, .gallery-controls button:hover { background: #ffffff18; border-color: #ffffff81; }
+.gallery-stage { min-height: 0; flex: 1; background: #0b1711; display: flex; align-items: center; justify-content: center; padding: 10px; overflow: hidden; touch-action: pan-y pinch-zoom; }
+.gallery-stage img { display: block; width: 100%; height: 100%; max-width: 100%; object-fit: contain; user-select: none; -webkit-user-drag: none; }
+.gallery-controls { display: grid; grid-template-columns: 1fr 1.15fr 1fr; align-items: center; gap: 10px; padding: 16px 24px; border-top: 1px solid #ffffff1f; flex-shrink: 0; }
+.gallery-controls .gallery-previous { justify-self: start; }
+.gallery-controls .gallery-next { justify-self: end; }
+.gallery-position { min-width: 0; text-align: center; }
+#gallery-count { display: block; color: #fff; font-size: 14px; font-variant-numeric: tabular-nums; font-weight: 600; }
+.gallery-swipe-hint { display: block; color: #d0d8cb; font-size: 12px; line-height: 1.4; margin-top: 3px; }
+
+/* An editorial About page: substantial content, set in digestible chapters. */
+.about-story .lead { margin-bottom: 29px; }
+.about-chapter { padding-top: 20px; border-top: 1px solid var(--line); margin-top: 23px; }
+.about-chapter h2 { font-size: 27px; margin: 0 0 13px; letter-spacing: -.025em; }
+.about-chapter p:last-child { margin-bottom: 0; }
+.about-workshops { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 20px; }
+.about-workshops summary { padding: 16px 35px 16px 0; font-size: 15px; }
+.about-workshops summary::after { top: 18px; }
+.about-workshops-content { padding-bottom: 7px; }
+.about-workshops-content p:last-child { margin-bottom: 13px; }
+.about-quote { border-left: 2px solid var(--accent); margin: 29px 0 26px; padding: 2px 0 2px 19px; color: var(--ink); font: italic 24px/1.45 var(--serif); letter-spacing: -.015em; }
+.about-story .about-facts { margin-top: 26px; }
+
+/* Expanded client list: allow education the room it now needs. */
+.clients-page .client-grid { grid-template-columns: .9fr 1.25fr .85fr; gap: 36px; }
+.clients-page .client-group li { font-size: 22px; line-height: 1.38; margin: 10px 0; }
+.client-note { display: block; font: 13px/1.45 var(--sans); color: #d0d9ce; margin-top: 3px; }
+@media (max-width: 900px) {
+  .showcase-content { padding: 22px; }
+  .showcase-content h2 { font-size: 29px; min-height: auto; }
+  .case-introduction { min-height: auto; }
+  .clients-page .client-grid { gap: 22px; }
+  .clients-page .client-group li { font-size: 20px; }
+}
+@media (max-width: 650px) {
+  .showcase-grid { gap: 25px; }
+  .showcase-content { padding: 21px; }
+  .case-cover { aspect-ratio: 4 / 3; }
+  .showcase-content .case-top { gap: 6px 12px; margin-bottom: 14px; padding-bottom: 14px; }
+  .showcase-content h2 { font-size: 30px; margin-bottom: 13px; }
+  .album-button { width: 100%; margin-bottom: 16px; }
+  .case-gallery { width: 100vw; height: 100vh; height: 100dvh; max-height: none; margin: 0; border: 0; border-radius: 0; }
+  .gallery-panel { height: 100vh; height: 100dvh; }
+  .gallery-header { padding: 15px 14px; }
+  .gallery-header h2 { font-size: 22px; }
+  .gallery-header .gallery-kicker { font-size: 10px; }
+  .gallery-close, .gallery-controls button { min-height: 44px; padding: 10px 12px; font-size: 13px; }
+  .gallery-stage { padding: 4px; }
+  .gallery-controls { padding: 12px 14px max(12px, env(safe-area-inset-bottom)); grid-template-columns: auto minmax(0, 1fr) auto; gap: 7px; }
+  .gallery-swipe-hint { font-size: 11px; }
+  #gallery-count { font-size: 13px; }
+  .about-story .lead { margin-bottom: 22px; }
+  .about-chapter h2 { font-size: 25px; }
+  .about-quote { font-size: 22px; }
+  .clients-page .client-grid { grid-template-columns: 1fr; gap: 16px; }
+  .clients-page .client-group li { font-size: 22px; }
+}
+
+/* Quiet, continuous two-row client banner. Each row has two identical
+   visual sequences for a seamless loop; duplicate names are hidden from
+   assistive technology. The Trusted by label stays stationary. */
+.trusted-strip .ticker-inner {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-top: 15px;
+  padding-bottom: 15px;
+}
+.trusted-label { flex: 0 0 auto; min-width: 86px; }
+.trusted-label p { font-size: 12px; letter-spacing: .11em; text-transform: uppercase; font-weight: 700; color: var(--muted); margin: 0 0 3px; white-space: nowrap; }
+.ticker-toggle { display: inline-block; color: var(--muted); background: transparent; padding: 0; border: 0; font-size: 12px; line-height: 1.5; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.ticker-toggle:hover { color: var(--ink); }
+.ticker-toggle[hidden] { display: none; }
+.client-ticker { flex: 1; min-width: 0; display: grid; gap: 6px; overflow: hidden; }
+.ticker-row { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
+.ticker-track { display: flex; width: max-content; align-items: center; will-change: transform; }
+.ticker-group {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 50px;
+  margin: 0;
+  padding: 0 50px 0 0;
+}
+.ticker-group li { margin: 0; white-space: nowrap; color: var(--ink); font: 20px/1.3 var(--serif); letter-spacing: -.015em; }
+.ticker-group.ticker-duplicate { display: none; }
+.ticker-active .ticker-row {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 14px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 14px), transparent);
+}
+.ticker-active .ticker-group.ticker-duplicate { display: flex; }
+.ticker-active .ticker-track { animation: client-scroll 49s linear infinite; }
+.ticker-active .ticker-row-two .ticker-track { animation-duration: 57s; }
+.ticker-active .client-ticker:hover .ticker-track,
+.ticker-active.ticker-paused .ticker-track { animation-play-state: paused; }
+@keyframes client-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* Match the Our Clients page to the existing warm-cream palette. */
+.clients-page .clients {
+  background: var(--tint);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+.inner-page.clients-page .clients h1 { color: var(--ink); }
+.inner-page.clients-page .clients h1 em { color: var(--accent); }
+.clients-page .clients .eyebrow { color: #7d5d35; }
+.clients-page .clients .split-heading > p { color: var(--muted); }
+.clients-page .client-grid { border-top-color: var(--line); }
+.clients-page .client-group h3 { color: #7d5d35; }
+.clients-page .client-group li { color: var(--ink); }
+.clients-page .client-note { color: var(--muted); }
+
+@media (max-width: 650px) {
+  .trusted-strip .ticker-inner { gap: 14px; padding-top: 12px; padding-bottom: 12px; }
+  .trusted-label { min-width: 70px; }
+  .trusted-label p { font-size: 10px; text-align: left; margin-bottom: 3px; }
+  .ticker-toggle { font-size: 11px; }
+  .client-ticker { gap: 5px; }
+  .ticker-group { gap: 32px; padding-right: 32px; }
+  .ticker-group li { font-size: 18px; }
+  .clients-page .client-group { border-bottom-color: var(--line); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-active .ticker-track { animation: none; will-change: auto; }
+  .ticker-active .ticker-row { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .ticker-active .ticker-group.ticker-duplicate { display: none; }
+  .ticker-toggle { display: none; }
+}
+/* Keep the scrolling rows within their available width, including narrow phones. */
+.client-ticker { grid-template-columns: minmax(0, 1fr); }
+.ticker-row { min-width: 0; }
